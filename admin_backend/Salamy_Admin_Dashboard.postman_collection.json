@@ -1,0 +1,794 @@
+{
+    "info": {
+        "name": "Salamy Admin Dashboard",
+        "description": "Complete collection of the Salamy Admin Dashboard API endpoints.",
+        "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+    },
+    "auth": {
+        "type": "bearer",
+        "bearer": [
+            {
+                "key": "token",
+                "value": "{{token}}",
+                "type": "string"
+            }
+        ]
+    },
+    "event": [
+        {
+            "listen": "prerequest",
+            "script": {
+                "type": "text/javascript",
+                "exec": [
+                    ""
+                ]
+            }
+        },
+        {
+            "listen": "test",
+            "script": {
+                "type": "text/javascript",
+                "exec": [
+                    ""
+                ]
+            }
+        }
+    ],
+    "variable": [
+        {
+            "key": "base_url",
+            "value": "http://localhost:8081",
+            "type": "string"
+        },
+        {
+            "key": "token",
+            "value": "REPLACE_WITH_YOUR_JWT_TOKEN",
+            "type": "string"
+        }
+    ],
+    "item": [
+        {
+            "name": "1. Overview Dashboard",
+            "item": [
+                {
+                    "name": "Get Dashboard Metrics",
+                    "request": {
+                        "method": "GET",
+                        "url": {
+                            "raw": "{{base_url}}/api/admin/dashboard/metrics",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "admin",
+                                "dashboard",
+                                "metrics"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Get Patient Tracking",
+                    "request": {
+                        "method": "GET",
+                        "url": {
+                            "raw": "{{base_url}}/api/admin/dashboard/patient-tracking",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "admin",
+                                "dashboard",
+                                "patient-tracking"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Get Most Demanded Specialities",
+                    "request": {
+                        "method": "GET",
+                        "url": {
+                            "raw": "{{base_url}}/api/admin/dashboard/most-demanded",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "admin",
+                                "dashboard",
+                                "most-demanded"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Get Bookings Table",
+                    "request": {
+                        "method": "GET",
+                        "url": {
+                            "raw": "{{base_url}}/api/admin/dashboard/bookings-table",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "admin",
+                                "dashboard",
+                                "bookings-table"
+                            ]
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "name": "2. Patient Management",
+            "item": [
+                {
+                    "name": "Get Patient Metrics",
+                    "request": {
+                        "method": "GET",
+                        "url": {
+                            "raw": "{{base_url}}/api/admin/patient-management/metrics",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "admin",
+                                "patient-management",
+                                "metrics"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Get Patient List",
+                    "request": {
+                        "method": "GET",
+                        "url": {
+                            "raw": "{{base_url}}/api/admin/patient-management/list?page=0&size=20",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "admin",
+                                "patient-management",
+                                "list"
+                            ],
+                            "query": [
+                                {
+                                    "key": "page",
+                                    "value": "0"
+                                },
+                                {
+                                    "key": "size",
+                                    "value": "20"
+                                },
+                                {
+                                    "key": "search",
+                                    "value": "",
+                                    "disabled": true
+                                },
+                                {
+                                    "key": "status",
+                                    "value": "ACCOUNT_ACTIVE",
+                                    "disabled": true
+                                }
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Get Patient Detail",
+                    "request": {
+                        "method": "GET",
+                        "url": {
+                            "raw": "{{base_url}}/api/admin/patient-management/{{patient_id}}",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "admin",
+                                "patient-management",
+                                "{{patient_id}}"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Suspend Patient Account",
+                    "request": {
+                        "method": "PATCH",
+                        "url": {
+                            "raw": "{{base_url}}/api/admin/patient-management/{{patient_id}}/suspend",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "admin",
+                                "patient-management",
+                                "{{patient_id}}",
+                                "suspend"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Activate Patient Account",
+                    "request": {
+                        "method": "PATCH",
+                        "url": {
+                            "raw": "{{base_url}}/api/admin/patient-management/{{patient_id}}/activate",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "admin",
+                                "patient-management",
+                                "{{patient_id}}",
+                                "activate"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Toggle Patient Flag",
+                    "request": {
+                        "method": "PATCH",
+                        "url": {
+                            "raw": "{{base_url}}/api/admin/patient-management/{{patient_id}}/flag",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "admin",
+                                "patient-management",
+                                "{{patient_id}}",
+                                "flag"
+                            ]
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "name": "3. Doctor Management",
+            "item": [
+                {
+                    "name": "Get Doctor Metrics",
+                    "request": {
+                        "method": "GET",
+                        "url": {
+                            "raw": "{{base_url}}/api/admin/doctor-management/metrics",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "admin",
+                                "doctor-management",
+                                "metrics"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Get Doctor List",
+                    "request": {
+                        "method": "GET",
+                        "url": {
+                            "raw": "{{base_url}}/api/admin/doctor-management/list?page=0&size=20",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "admin",
+                                "doctor-management",
+                                "list"
+                            ],
+                            "query": [
+                                {
+                                    "key": "page",
+                                    "value": "0"
+                                },
+                                {
+                                    "key": "size",
+                                    "value": "20"
+                                }
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Get Doctor Detail",
+                    "request": {
+                        "method": "GET",
+                        "url": {
+                            "raw": "{{base_url}}/api/admin/doctor-management/{{doctor_id}}",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "admin",
+                                "doctor-management",
+                                "{{doctor_id}}"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Suspend Doctor Account",
+                    "request": {
+                        "method": "PATCH",
+                        "url": {
+                            "raw": "{{base_url}}/api/admin/doctor-management/{{doctor_id}}/suspend",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "admin",
+                                "doctor-management",
+                                "{{doctor_id}}",
+                                "suspend"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Activate Doctor Account",
+                    "request": {
+                        "method": "PATCH",
+                        "url": {
+                            "raw": "{{base_url}}/api/admin/doctor-management/{{doctor_id}}/activate",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "admin",
+                                "doctor-management",
+                                "{{doctor_id}}",
+                                "activate"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Toggle Doctor Flag",
+                    "request": {
+                        "method": "PATCH",
+                        "url": {
+                            "raw": "{{base_url}}/api/admin/doctor-management/{{doctor_id}}/flag",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "admin",
+                                "doctor-management",
+                                "{{doctor_id}}",
+                                "flag"
+                            ]
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "name": "4. Consultation Management",
+            "item": [
+                {
+                    "name": "Get Consultation Metrics",
+                    "request": {
+                        "method": "GET",
+                        "url": {
+                            "raw": "{{base_url}}/api/admin/consultation-management/metrics",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "admin",
+                                "consultation-management",
+                                "metrics"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Get Consultation List",
+                    "request": {
+                        "method": "GET",
+                        "url": {
+                            "raw": "{{base_url}}/api/admin/consultation-management/list?page=0&size=20",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "admin",
+                                "consultation-management",
+                                "list"
+                            ],
+                            "query": [
+                                {
+                                    "key": "page",
+                                    "value": "0"
+                                },
+                                {
+                                    "key": "size",
+                                    "value": "20"
+                                }
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Get Consultation Detail",
+                    "request": {
+                        "method": "GET",
+                        "url": {
+                            "raw": "{{base_url}}/api/admin/consultation-management/{{session_id}}",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "admin",
+                                "consultation-management",
+                                "{{session_id}}"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Toggle Consultation Flag",
+                    "request": {
+                        "method": "PATCH",
+                        "url": {
+                            "raw": "{{base_url}}/api/admin/consultation-management/{{session_id}}/flag",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "admin",
+                                "consultation-management",
+                                "{{session_id}}",
+                                "flag"
+                            ]
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "name": "5. Booking Management",
+            "item": [
+                {
+                    "name": "Get Booking List",
+                    "request": {
+                        "method": "GET",
+                        "url": {
+                            "raw": "{{base_url}}/api/admin/booking-management/list?page=0&size=20",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "admin",
+                                "booking-management",
+                                "list"
+                            ],
+                            "query": [
+                                {
+                                    "key": "page",
+                                    "value": "0"
+                                },
+                                {
+                                    "key": "size",
+                                    "value": "20"
+                                }
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Get Booking Detail",
+                    "request": {
+                        "method": "GET",
+                        "url": {
+                            "raw": "{{base_url}}/api/admin/booking-management/{{appointment_id}}",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "admin",
+                                "booking-management",
+                                "{{appointment_id}}"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Cancel Booking",
+                    "request": {
+                        "method": "PATCH",
+                        "url": {
+                            "raw": "{{base_url}}/api/admin/booking-management/{{appointment_id}}/cancel",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "admin",
+                                "booking-management",
+                                "{{appointment_id}}",
+                                "cancel"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Reschedule Booking",
+                    "request": {
+                        "method": "PATCH",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\r\n    \"newScheduledAt\": 1780000000\r\n}"
+                        },
+                        "url": {
+                            "raw": "{{base_url}}/api/admin/booking-management/{{appointment_id}}/reschedule",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "admin",
+                                "booking-management",
+                                "{{appointment_id}}",
+                                "reschedule"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Get Patient Log History",
+                    "request": {
+                        "method": "GET",
+                        "url": {
+                            "raw": "{{base_url}}/api/admin/booking-management/patient/{{patient_id}}/log-history",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "admin",
+                                "booking-management",
+                                "patient",
+                                "{{patient_id}}",
+                                "log-history"
+                            ]
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "name": "6. Payment Management",
+            "item": [
+                {
+                    "name": "Get Payment Metrics",
+                    "request": {
+                        "method": "GET",
+                        "url": {
+                            "raw": "{{base_url}}/api/admin/payment-management/metrics",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "admin",
+                                "payment-management",
+                                "metrics"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Get Patient Payments List",
+                    "request": {
+                        "method": "GET",
+                        "url": {
+                            "raw": "{{base_url}}/api/admin/payment-management/patient-payments?page=0&size=20",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "admin",
+                                "payment-management",
+                                "patient-payments"
+                            ],
+                            "query": [
+                                {
+                                    "key": "page",
+                                    "value": "0"
+                                },
+                                {
+                                    "key": "size",
+                                    "value": "20"
+                                }
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Get Patient Payment Detail",
+                    "request": {
+                        "method": "GET",
+                        "url": {
+                            "raw": "{{base_url}}/api/admin/payment-management/patient-payments/{{payment_tx_id}}",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "admin",
+                                "payment-management",
+                                "patient-payments",
+                                "{{payment_tx_id}}"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Refund Patient Payment",
+                    "request": {
+                        "method": "PATCH",
+                        "url": {
+                            "raw": "{{base_url}}/api/admin/payment-management/patient-payments/{{payment_tx_id}}/refund",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "admin",
+                                "payment-management",
+                                "patient-payments",
+                                "{{payment_tx_id}}",
+                                "refund"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Add Note Patient Payment",
+                    "request": {
+                        "method": "PATCH",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\r\n    \"note\": \"This is an admin note\"\r\n}"
+                        },
+                        "url": {
+                            "raw": "{{base_url}}/api/admin/payment-management/patient-payments/{{payment_tx_id}}/note",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "admin",
+                                "payment-management",
+                                "patient-payments",
+                                "{{payment_tx_id}}",
+                                "note"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Get Payouts List",
+                    "request": {
+                        "method": "GET",
+                        "url": {
+                            "raw": "{{base_url}}/api/admin/payment-management/payouts?page=0&size=20",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "admin",
+                                "payment-management",
+                                "payouts"
+                            ],
+                            "query": [
+                                {
+                                    "key": "page",
+                                    "value": "0"
+                                },
+                                {
+                                    "key": "size",
+                                    "value": "20"
+                                }
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Get Payout Detail",
+                    "request": {
+                        "method": "GET",
+                        "url": {
+                            "raw": "{{base_url}}/api/admin/payment-management/payouts/{{payout_tx_id}}",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "admin",
+                                "payment-management",
+                                "payouts",
+                                "{{payout_tx_id}}"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Add Note Payout",
+                    "request": {
+                        "method": "PATCH",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\r\n    \"note\": \"This is an admin note for payout\"\r\n}"
+                        },
+                        "url": {
+                            "raw": "{{base_url}}/api/admin/payment-management/payouts/{{payout_tx_id}}/note",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "admin",
+                                "payment-management",
+                                "payouts",
+                                "{{payout_tx_id}}",
+                                "note"
+                            ]
+                        }
+                    }
+                }
+            ]
+        }
+    ]
+}
